@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>DeepSeek Harness 测试页面</title>
+  <meta name="description" content="用于验证 DeepSeek Harness Sidebar 的本地测试页">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7f8fb; color: #1c2430; }
+    header { padding: 24px 40px; background: #1f2b4d; color: #fff; }
+    main { max-width: 820px; margin: 0 auto; padding: 28px 24px 80px; }
+    section { background: #fff; border: 1px solid #e3e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; }
+    h2 { margin-top: 0; }
+    button, input { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #b9c4d6; }
+    button { background: #4d6bfe; border-color: #4d6bfe; color: #fff; cursor: pointer; }
+    .result { margin-top: 10px; color: #166534; font-weight: 600; }
+    .long p { line-height: 1.7; }
+    .spacer { height: 760px; }
+    footer { padding: 20px 40px; color: #667085; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DeepSeek Harness 测试页面</h1>
+    <p>用于验证读取、滚动、点击和输入权限的本地页面。</p>
+  </header>
+  <main>
+    <section>
+      <h2>页面摘要</h2>
+      <p>这是测试页面的第一部分。页面包含按钮、输入框和足够长的正文，用于测试侧边栏助手的工具调用。</p>
+      <p>测试关键字：alpha-harness-2026。页面标题为 DeepSeek Harness 测试页面。</p>
+    </section>
+    <section>
+      <h2>交互区域</h2>
+      <button id="actionBtn" type="button">点击我执行测试</button>
+      <div id="clickResult" class="result">按钮尚未点击。</div>
+      <form id="testForm" style="margin-top: 16px;">
+        <label for="nameInput">测试输入框</label>
+        <input id="nameInput" type="text" placeholder="在此输入内容">
+        <button id="submitBtn" type="submit">提交表单</button>
+      </form>
+      <div id="formResult" class="result">表单尚未提交。</div>
+    </section>
+    <section class="long">
+      <h2>长正文区域（用于滚动测试）</h2>
+      <p>第一段：浏览器扩展的侧边栏需要在不干扰用户正常浏览的前提下，按权限读取页面内容，并在授权后执行有限的页面操作。</p>
+      <p>第二段：这里重复一些文本以增加页面高度。DeepSeek Harness 可以在只读模式下直接读取完整 DOM 文本，不需要滚动页面。</p>
+      <p>第三段：在仅滚动模式下，助手可以调用 scroll_page 推进页面，从而触发懒加载内容，但不能点击按钮或提交表单。</p>
+      <p>第四段：在允许点击模式下，助手可以读取元素引用、滚动到元素、点击按钮或填写输入框，并在工具卡片中展示每一步结果。</p>
+      <div class="spacer" aria-hidden="true"></div>
+      <p>底部段落：如果你能看到这段文字，说明页面已经滚动到底部附近。底部标记：bottom-marker-2026。</p>
+    </section>
+  </main>
+  <footer>DeepSeek Harness Sidebar 本地测试页</footer>
+  <script>
+    document.getElementById('actionBtn').addEventListener('click', (event) => {
+        window.__lastClickTrusted = event.isTrusted;
+      document.getElementById('clickResult').textContent = '按钮已点击：click-ok-2026';
+      window.__clickCount = (window.__clickCount || 0) + 1;
+    });
+    document.getElementById('testForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = document.getElementById('nameInput').value;
+      document.getElementById('formResult').textContent = '表单已提交：' + value;
+    });
+  </script>
+</body>
+</html>

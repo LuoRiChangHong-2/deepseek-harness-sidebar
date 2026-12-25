@@ -1,0 +1,16 @@
+# Browser test profiles and runtime artifacts
+profiles/
+tests/profiles/
+*.log
+*.pid
+*.zip
+node_modules/
+.DS_Store
+
+# Local secrets and environment
+.env
+.env.*
+*.pem
+*.key
+.credentials.yaml
+*.credentials*.yaml
